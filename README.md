@@ -4,6 +4,11 @@ Public health surveillance dataâ€”such as daily infectious disease case countsâ€
 
 This repository implements a **Local-Level State-Space Model (Kalman Filter)** combined with a **Numba-accelerated Metropolis-Hastings MCMC sampler** to separate administrative reporting noise ($V$) from the underlying latent epidemic trajectory ($W$).
 
+## Data Source
+
+Daily confirmed case counts are retrieved from the open-access [Our World in Data COVID-19 Dataset](https://github.com/owid/covid-19-data) (licensed under Creative Commons BY 4.0, originally compiled from World Health Organization surveillance reports).
+
+
 ## Model Formulation
 
 $$
