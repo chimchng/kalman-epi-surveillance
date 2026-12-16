@@ -1,4 +1,9 @@
 # State-Space Modeling & Bayesian Inference for Epidemiological Surveillance
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-Scientific_Computing-013243?logo=numpy)
+![Numba](https://img.shields.io/badge/Numba-JIT_Accelerated-00A3E0)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
+
 
 Public health surveillance data—such as daily infectious disease case counts—are inherently noisy due to reporting delays, weekend dips, and testing bottlenecks. Treating raw daily reports at face value can obscure real transmission dynamics or trigger false alarms.
 
