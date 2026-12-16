@@ -26,6 +26,11 @@ $$
 - **Maximum Likelihood Estimation (MLE):** Estimates measurement and state noise variances $(V, W)$ via prediction-error decomposition.
 - **Bayesian Uncertainty Quantification:** Runs two parallel random-walk Metropolis-Hastings chains compiled with `@njit` (Numba) to obtain full posterior distributions over $(V, W)$ and the signal-to-noise ratio $q = W/V$.
 
+- ### Why Bayesian MCMC + Numba?
+
+- **Why MCMC over MLE alone?** While Maximum Likelihood Estimation (MLE) provides fast point estimates for $(V, W)$, epidemiological surveillance series often exhibit flat or multimodal likelihood surfaces (as seen in the bimodal posterior of $q = W/V$). Random-walk Metropolis-Hastings samples the full posterior distribution, quantifying parameter uncertainty and propagating it into 95% credible intervals rather than relying on a single point estimate.
+- **Why Numba (`@njit`)?** Sequential Kalman filter recursions cannot be vectorized across time steps in standard NumPy, and evaluating thousands of MCMC proposals in pure Python introduces heavy interpreter overhead. Compiling the inner filtering and sampling loops to native machine code via `@njit` delivers C-like execution speeds while keeping the codebase self-contained in readable Python.
+
 ## How to Run
 
 ```bash
