@@ -24,3 +24,11 @@ python kalman_epi_surveillance.py
 ```
 
 The script fetches open surveillance time series from Our World in Data (with an offline synthetic fallback), prints parameter estimates and 95% credible intervals, and generates two diagnostic figures (`kalman_filtered_incidence.png` and `posterior_snr.png`).
+
+## Epidemiological & Biological Interpretation
+
+In infectious disease and veterinary surveillance, raw case reports rarely reflect true pathogen transmission in real time:
+
+- **Administrative Noise vs. True Transmission ($V$ vs. $W$):** Weekend reporting lags, batch testing, and healthcare bottlenecks introduce high observation variance ($V$). Meanwhile, actual host-to-host transmission evolves smoothly unless driven by biological or behavioral shifts ($W$).
+- **Signal-to-Noise Ratio ($q = W / V$) & Filter Responsiveness:** When $q$ is small, the Kalman gain ($K_t$) remains low, preventing single-day reporting artifacts from triggering false outbreak alarms. Conversely, a higher $q$ allows the filter to track rapid genuine surges in transmission.
+- **Early Anomaly Detection via Innovations ($e_t$):** Standardized prediction errors ($e_t / \sqrt{Q_t}$) quantify how unexpected each new observation is relative to prior epidemic momentum, providing a statistical basis for early-warning surveillance.
