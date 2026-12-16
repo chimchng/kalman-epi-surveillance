@@ -45,3 +45,11 @@ In infectious disease surveillance, daily reported case series reflect both true
 - **Standardized Innovations ($e_t / \sqrt{F_t}$):** One-step-ahead prediction residuals scaled by their forecast standard deviation serve as an online diagnostic for model adequacy. Persistent autocorrelation or large excursions beyond $\pm 2$ to $\pm 3$ signal structural shifts, reporting anomalies, or regime changes not captured by a pure random-walk level.
 - **Reporting Delays & Nowcasting Lag:** Because sequential filtering conditions on observations up to time $t$ ($y_{1:t}$), $x_t$ estimates real-time *observable* incidence rather than the exact date of infection, which precedes reporting by the incubation period plus diagnostic and reporting turnaround times.
 - **Seasonality & Non-Linear Dynamics Caveats:** A pure local-level model assumes symmetric Gaussian errors without an explicit day-of-week effect or trend/transmission term. Strong weekend reporting cycles or rapid exponential growth/decay phases ($R_t \neq 1$) can inflate estimated $V$, bias $q = W / V$, or introduce systematic lag in one-step-ahead innovations.
+
+## Diagnostic Figures
+
+### Filtered Incidence Trajectory
+![Kalman Filtered Incidence](kalman_filtered_incidence.png)
+
+### Posterior Signal-to-Noise Ratio ($q = W / V$)
+![Posterior Signal-to-Noise Ratio](posterior_snr.png)
